@@ -113,6 +113,18 @@
   .check input{width:20px;height:20px;margin-top:3px;accent-color:#16a34a;flex:none}
   .check input:checked + span{color:#9aa5b1;text-decoration:line-through}
   .progress{font-weight:700;color:var(--blue);margin-bottom:12px}
+  /* Download */
+  .dl{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center}
+  @media (max-width:760px){.dl{grid-template-columns:1fr}}
+  .cover{background:#fff;border:1px solid #cbd2d9;box-shadow:0 8px 24px rgba(0,0,0,.08);aspect-ratio:210/297;max-width:260px;width:100%;margin:0 auto;padding:12% 10%;display:flex;flex-direction:column;text-align:center;font-size:11px;line-height:1.7}
+  .cover .ttl{margin:auto 0;font-size:14px;font-weight:700;color:#c2410c;border:1px dashed #c2410c;padding:8px 4px;border-radius:6px}
+  .cover .ph{color:#c2410c;font-weight:700}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:#16a34a;color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:12px;font-size:16px;box-shadow:0 4px 12px rgba(22,163,74,.3)}
+  .btn:hover{background:#15803d}
+  .btn small{font-weight:400;opacity:.85;font-size:12px}
+  .hero .btn{margin-top:20px}
+  ol.fill{margin:14px 0 0;padding-left:1.3em;color:var(--sub)}
+  ol.fill li{margin:4px 0}
   footer{margin-top:64px;padding:28px 0;border-top:1px solid var(--line);color:var(--sub);font-size:13px;text-align:center;background:#fff}
 </style>
 </head>
@@ -126,6 +138,7 @@
     <div class="steps-mini">
       <span>① テーマを1つ選ぶ</span><span>② データ・実験で検証</span><span>③ IMRaD形式で執筆</span><span>④ 12,000字以上で提出</span>
     </div>
+    <a class="btn" href="files/cover.docx" download="表紙.docx">⬇ 表紙テンプレート（Word）をダウンロード</a>
   </div>
 </header>
 
@@ -133,6 +146,7 @@
   <a href="#purpose">課題の目的</a>
   <a href="#select">テーマの選び方</a>
   <a href="#imrad">論文の構成</a>
+  <a href="#cover">表紙ダウンロード</a>
   <a href="#format">書式・文字数</a>
   <a href="#themes">9つのテーマ案</a>
   <a href="#flow">進め方</a>
@@ -187,6 +201,29 @@
     <div class="im-row"><div class="k">6. 参考文献<small>References</small><span class="nocount">文字数に含まない</span></div><div class="v">引用・参照した文献、統計、Web資料のリスト。</div></div>
   </div>
   <div class="callout"><strong>💡 「結果」と「考察」を分けるのがコツ</strong>「4. 結果」は<b>事実</b>（例：プロンプトAの平均点は8.2点だった）、「5. 考察」は<b>解釈</b>（例：役割付与が論理構成を改善したと考えられる）。混ぜないことで論文の説得力が上がります。</div>
+</section>
+
+<section id="cover">
+  <h2><span class="num">⬇</span>表紙テンプレートのダウンロード</h2>
+  <p class="lead">表紙は<b>大学指定のフォーマット</b>があります。自分で作らず、必ずこのテンプレートを使ってください。</p>
+  <div class="dl">
+    <div class="cover" aria-label="表紙のイメージ">
+      <div>東洋学園大学<br>グローバル・コミュニケーション学部<br>2026 年度</div>
+      <div class="ttl">＊＊＊ここにテーマ＊＊＊</div>
+      <div>グローバル・コミュニケーション学科<br>学生番号　<span class="ph">＊＊＊＊＊</span><br>氏名　<span class="ph">＊＊＊＊＊</span><br><br>指導教員： 門田実</div>
+    </div>
+    <div>
+      <a class="btn" href="files/cover.docx" download="表紙.docx">⬇ 表紙.docx をダウンロード <small>Word形式・約17KB</small></a>
+      <ol class="fill">
+        <li>ダウンロードしたファイルをWordで開く</li>
+        <li><b>「＊＊＊ここにテーマ＊＊＊」</b>を自分の論文タイトルに書き換える</li>
+        <li><b>学生番号</b>と<b>氏名</b>の「＊＊＊＊＊」を書き換える</li>
+        <li>大学名・学部・年度・指導教員などの<b>その他の部分は変更しない</b></li>
+        <li>完成した表紙を論文の<b>いちばん最初</b>に置く（表紙は文字数に含まれません）</li>
+      </ol>
+      <div class="callout" style="margin-top:16px"><strong>💡 スマホで開けないときは</strong>パソコンでダウンロードし、Microsoft Wordで編集してください。</div>
+    </div>
+  </div>
 </section>
 
 <section id="format">
@@ -297,7 +334,7 @@
   <div class="progress" id="prog"></div>
   <ul class="check" id="check">
     <li><label><input type="checkbox"><span>テーマは「公開データ・文献の分析」または「生成AI比較実験」で検証できる設計になっている（アンケートなし）</span></label></li>
-    <li><label><input type="checkbox"><span>表紙・内題がある</span></label></li>
+    <li><label><input type="checkbox"><span>大学指定の表紙テンプレートを使い、テーマ・学生番号・氏名を記入した</span></label></li>
     <li><label><input type="checkbox"><span>要旨（日本語400字程度）を論文本体とは別に先頭に添付した</span></label></li>
     <li><label><input type="checkbox"><span>目次がある</span></label></li>
     <li><label><input type="checkbox"><span>序論に背景・問題意識・目的・リサーチクエスチョンが書かれている</span></label></li>
