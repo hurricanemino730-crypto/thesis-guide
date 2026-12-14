@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>課題ガイド｜卒業論文フォーマットによる研究論文の作成</title>
+<meta name="description" content="卒業論文フォーマット（IMRaD形式）による研究論文課題の目的・テーマ・構成・書式をわかりやすく解説するガイドです。">
+<style>
+  :root{
+    --ink:#1f2933; --sub:#52606d; --line:#e4e7eb; --bg:#f7f8fa; --card:#fff;
+    --blue:#1e3a8a; --blue-l:#e8eefc;
+    --c1:#6d28d9; --c1l:#f1ebfd;  /* AI */
+    --c2:#0f766e; --c2l:#e3f5f2;  /* 就活 */
+    --c3:#b45309; --c3l:#fdf1e2;  /* D検定 */
+    --r:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;color:var(--ink);background:var(--bg);line-height:1.8;font-size:16px}
+  a{color:var(--blue)}
+  header.hero{background:linear-gradient(135deg,#1e3a8a,#3b5bcc);color:#fff;padding:56px 20px 64px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  .hero .tag{display:inline-block;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:999px;font-size:13px;letter-spacing:.05em}
+  .hero h1{font-size:clamp(26px,4.4vw,40px);line-height:1.35;margin:14px 0 12px}
+  .hero p{max-width:720px;opacity:.92;margin:0}
+  .steps-mini{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .steps-mini span{background:#fff;color:var(--blue);font-weight:700;font-size:14px;padding:8px 14px;border-radius:10px}
+  nav.toc{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+  nav.toc a{white-space:nowrap;text-decoration:none;color:var(--sub);font-size:14px;padding:6px 12px;border-radius:8px}
+  nav.toc a:hover{background:var(--blue-l);color:var(--blue)}
+  section{padding:56px 0 8px}
+  h2{font-size:clamp(22px,3vw,28px);margin:0 0 8px;display:flex;align-items:center;gap:12px}
+  h2 .num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--blue);color:#fff;font-size:18px;flex:none}
+  .lead{color:var(--sub);margin:0 0 24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px}
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--blue-l);color:var(--blue)}
+  .card h3{margin:8px 0 6px;font-size:18px}
+  .card p{margin:0;color:var(--sub)}
+  .callout{border-left:5px solid var(--blue);background:var(--blue-l);padding:16px 20px;border-radius:0 var(--r) var(--r) 0;margin-top:20px}
+  .callout.warn{border-color:#c2410c;background:#fff3ea}
+  .callout strong{display:block;margin-bottom:4px}
+
+  /* IMRaD */
+  .imrad{display:grid;gap:10px}
+  .im-row{display:grid;grid-template-columns:150px 1fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .im-row .k{padding:14px 16px;font-weight:700;background:#f1f3f6;display:flex;flex-direction:column;justify-content:center}
+  .im-row .k small{font-weight:400;color:var(--sub);font-size:12px}
+  .im-row .v{padding:14px 18px;color:var(--sub)}
+  .im-row.body .k{background:var(--blue);color:#fff}
+  .im-row.body .k small{color:#c7d4fa}
+  .im-row .count{display:inline-block;font-size:11px;font-weight:700;margin-top:4px;color:#fff;background:#16a34a;padding:1px 8px;border-radius:999px;width:max-content}
+  .im-row .nocount{display:inline-block;font-size:11px;margin-top:4px;color:var(--sub);background:#fff;border:1px solid var(--line);padding:0 8px;border-radius:999px;width:max-content}
+  .group-label{font-size:13px;font-weight:700;color:var(--sub);margin:14px 0 2px}
+  @media (max-width:600px){.im-row{grid-template-columns:1fr}}
+
+  /* Format */
+  .fmt{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:start}
+  @media (max-width:800px){.fmt{grid-template-columns:1fr}}
+  .page{position:relative;background:#fff;border:1px solid #cbd2d9;box-shadow:0 8px 24px rgba(0,0,0,.08);aspect-ratio:210/297;width:100%;max-width:300px;margin:0 auto}
+  .page .text{position:absolute;top:13.5%;bottom:10.1%;left:14.3%;right:14.3%;background:repeating-linear-gradient(#fff 0 calc(100%/30 - 2px),#dbe3f5 calc(100%/30 - 2px) calc(100%/30));border:1px dashed #94a3c4}
+  .page .m{position:absolute;font-size:11px;color:#c2410c;font-weight:700}
+  .page .m.t{top:5%;left:50%;transform:translateX(-50%)}
+  .page .m.b{bottom:3%;left:50%;transform:translateX(-50%)}
+  .page .m.l{left:2%;top:50%;writing-mode:vertical-rl}
+  .page .m.r{right:2%;top:50%;writing-mode:vertical-rl}
+  .page .center{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+  .page .center span{background:rgba(30,58,138,.9);color:#fff;font-size:12px;padding:6px 10px;border-radius:8px;text-align:center;line-height:1.5}
+  table.spec{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+  table.spec th,table.spec td{padding:12px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  table.spec th{width:32%;background:#f1f3f6;font-size:14px}
+  table.spec tr:last-child th,table.spec tr:last-child td{border-bottom:none}
+  .big{font-size:24px;font-weight:800;color:var(--blue)}
+
+  /* Counter */
+  .meter{margin-top:18px}
+  .meter-bar{height:14px;background:#e4e7eb;border-radius:999px;overflow:hidden}
+  .meter-bar i{display:block;height:100%;background:linear-gradient(90deg,#3b5bcc,#16a34a);width:0;transition:width .3s}
+  .meter input{width:100%;padding:10px 12px;font-size:16px;border:1px solid #cbd2d9;border-radius:10px;margin:6px 0 10px}
+  .meter .res{font-size:14px;color:var(--sub);margin-top:6px}
+
+  /* Themes */
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .tabs button{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--line);background:#fff;color:var(--sub);padding:10px 16px;border-radius:12px;cursor:pointer}
+  .tabs button[aria-selected="true"]{color:#fff}
+  .tabs button[data-t="1"][aria-selected="true"]{background:var(--c1);border-color:var(--c1)}
+  .tabs button[data-t="2"][aria-selected="true"]{background:var(--c2);border-color:var(--c2)}
+  .tabs button[data-t="3"][aria-selected="true"]{background:var(--c3);border-color:var(--c3)}
+  .panel{display:none}
+  .panel.on{display:grid}
+  .theme{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;border-top:5px solid var(--acc)}
+  .theme .id{font-size:13px;font-weight:800;color:var(--acc)}
+  .theme h3{margin:4px 0 14px;font-size:18px;line-height:1.5}
+  .theme dl{margin:0;display:grid;grid-template-columns:52px 1fr;gap:8px 10px}
+  .theme dt{font-size:12px;font-weight:700;background:var(--accl);color:var(--acc);border-radius:6px;text-align:center;padding:2px 0;height:max-content;margin-top:3px}
+  .theme dd{margin:0;color:var(--sub);font-size:15px}
+  .theme .data{margin-top:14px;font-size:13px;color:var(--sub);background:#f7f8fa;border-radius:8px;padding:8px 12px}
+  .t1{--acc:var(--c1);--accl:var(--c1l)} .t2{--acc:var(--c2);--accl:var(--c2l)} .t3{--acc:var(--c3);--accl:var(--c3l)}
+
+  /* Flow */
+  .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;counter-reset:s}
+  .flow div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;position:relative}
+  .flow div::before{counter-increment:s;content:"STEP " counter(s);font-size:12px;font-weight:800;color:var(--blue)}
+  .flow b{display:block;margin:4px 0}
+  .flow p{margin:0;font-size:14px;color:var(--sub)}
+
+  /* Checklist */
+  .check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+  .check label{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;cursor:pointer}
+  .check input{width:20px;height:20px;margin-top:3px;accent-color:#16a34a;flex:none}
+  .check input:checked + span{color:#9aa5b1;text-decoration:line-through}
+  .progress{font-weight:700;color:var(--blue);margin-bottom:12px}
+  footer{margin-top:64px;padding:28px 0;border-top:1px solid var(--line);color:var(--sub);font-size:13px;text-align:center;background:#fff}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">課題案内 ・ わかりやすい解説版</span>
+    <h1>卒業論文フォーマットによる<br>研究論文の作成</h1>
+    <p>4年次の卒業論文に向けた「本番前の練習」です。東洋学園大学の卒業論文フォーマット（IMRaD形式）と『学生便覧』の形式ルールに沿って、データや実験にもとづく論文を1本書き上げます。</p>
+    <div class="steps-mini">
+      <span>① テーマを1つ選ぶ</span><span>② データ・実験で検証</span><span>③ IMRaD形式で執筆</span><span>④ 12,000字以上で提出</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#purpose">課題の目的</a>
+  <a href="#select">テーマの選び方</a>
+  <a href="#imrad">論文の構成</a>
+  <a href="#format">書式・文字数</a>
+  <a href="#themes">9つのテーマ案</a>
+  <a href="#flow">進め方</a>
+  <a href="#checklist">提出前チェック</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="purpose">
+  <h2><span class="num">1</span>この課題の目的</h2>
+  <p class="lead">ひとことで言うと、<b>「客観的な根拠をもとに、筋道立てて考える力」</b>を卒論の形式で鍛える課題です。</p>
+  <div class="grid g3">
+    <div class="card"><span class="pill">練習</span><h3>卒論の実践トレーニング</h3><p>4年次の卒業論文と同じフォーマット（IMRaD形式）・同じ書式ルールで、本番さながらに書いてみます。</p></div>
+    <div class="card"><span class="pill">これまでの学び</span><h3>AIゼミ・D検定を活かす</h3><p>AIゼミでの学び、D検定で身につけたデータリテラシー、そして就職活動への視点を論文に結びつけます。</p></div>
+    <div class="card"><span class="pill">根拠</span><h3>データで語る</h3><p>「なんとなくそう思う」ではなく、公開統計データやAI実験などの<b>客観的な根拠</b>にもとづいて考察します。</p></div>
+  </div>
+</section>
+
+<section id="select">
+  <h2><span class="num">2</span>研究テーマの選び方</h2>
+  <p class="lead">テーマは次の2通りから選べます。</p>
+  <div class="grid g2">
+    <div class="card"><span class="pill">選択肢 A</span><h3>用意された9つのテーマ案から1つ選ぶ</h3><p>「生成AI」「就職活動」「D検定」の3領域 × 各3テーマ＝9案があります（<a href="#themes">下で詳しく紹介</a>）。</p></div>
+    <div class="card"><span class="pill">選択肢 B</span><h3>自分で自由にテーマを設定する</h3><p>興味・関心のあるテーマを自分で決めてもOKです。ただし下の条件は同じように守ります。</p></div>
+  </div>
+  <div class="callout warn">
+    <strong>⚠ どのテーマでも守る条件：アンケート調査はしない</strong>
+    今回は時間が限られているため、アンケートは実施しません。代わりに、次のどちらか（または両方）で<b>検証できる設計</b>にしてください。<br>
+    ・<b>公開統計データ・文献資料の分析</b>（白書、公的調査、企業の公開資料など）<br>
+    ・<b>生成AIを用いた比較実験</b>（プロンプトやAIサービスを比べて採点する など）
+  </div>
+</section>
+
+<section id="imrad">
+  <h2><span class="num">3</span>論文の構成（IMRaD形式）</h2>
+  <p class="lead">IMRaD（イムラッド）とは、<b>I</b>ntroduction・<b>M</b>ethods・<b>R</b>esults・<b>a</b>nd・<b>D</b>iscussion の頭文字。研究論文の世界標準の「型」です。この順番で書けば、読み手は「なぜ・どうやって・何がわかり・どう考えるか」を迷わず追えます。</p>
+
+  <div class="imrad">
+    <div class="group-label">▼ 前付け（本文の前に置くもの）</div>
+    <div class="im-row"><div class="k">表紙・内題<span class="nocount">文字数に含まない</span></div><div class="v">論文タイトル、氏名などを記載するページ。</div></div>
+    <div class="im-row"><div class="k">要旨<small>Abstract</small><span class="nocount">文字数に含まない</span></div><div class="v">日本語<b>400字程度</b>で論文全体を要約。論文本体とは別に<b>先頭に添付</b>します。</div></div>
+    <div class="im-row"><div class="k">目次<span class="nocount">文字数に含まない</span></div><div class="v">各章・節の見出しとページ番号の一覧。</div></div>
+
+    <div class="group-label">▼ 本文（ここが12,000字以上の対象・ページ番号を振る）</div>
+    <div class="im-row body"><div class="k">1. 序論<small>Introduction</small><span class="count">カウント対象</span></div><div class="v"><b>なぜこの研究をするのか。</b>研究の背景、問題意識、本研究の目的とリサーチクエスチョン（この論文で答えを出したい問い）。</div></div>
+    <div class="im-row body"><div class="k">2. 先行研究<small>Related Work</small><span class="count">カウント対象</span></div><div class="v"><b>これまでに何がわかっているか。</b>関連する既存調査・学術論文・公的資料を整理し、自分の研究の位置づけを示す。</div></div>
+    <div class="im-row body"><div class="k">3. 方法<small>Methods</small><span class="count">カウント対象</span></div><div class="v"><b>どうやって調べたか。</b>使用した公開データセット、比較対象、AI実験の手順、評価基準（ルーブリック）。他の人が同じ手順で再現できるくらい具体的に。</div></div>
+    <div class="im-row body"><div class="k">4. 結果<small>Results</small><span class="count">カウント対象</span></div><div class="v"><b>何がわかったか（事実のみ）。</b>集計結果、比較表、グラフなど。ここでは自分の意見・解釈は書かず、客観的な事実だけを記述します。</div></div>
+    <div class="im-row body"><div class="k">5. 考察<small>Discussion / Conclusion</small><span class="count">カウント対象</span></div><div class="v"><b>結果から何が言えるか。</b>導かれる結論、仮説との比較、今後の課題や研究の限界。</div></div>
+
+    <div class="group-label">▼ 後付け</div>
+    <div class="im-row"><div class="k">6. 参考文献<small>References</small><span class="nocount">文字数に含まない</span></div><div class="v">引用・参照した文献、統計、Web資料のリスト。</div></div>
+  </div>
+  <div class="callout"><strong>💡 「結果」と「考察」を分けるのがコツ</strong>「4. 結果」は<b>事実</b>（例：プロンプトAの平均点は8.2点だった）、「5. 考察」は<b>解釈</b>（例：役割付与が論理構成を改善したと考えられる）。混ぜないことで論文の説得力が上がります。</div>
+</section>
+
+<section id="format">
+  <h2><span class="num">4</span>書式・文字数のルール（『学生便覧』準拠）</h2>
+  <p class="lead">東洋学園大学『学生便覧』の卒業論文形式規定にもとづきます。<b>必ず守ってください。</b></p>
+  <div class="fmt">
+    <div>
+      <div class="page" aria-label="A4ページの余白設定イメージ">
+        <span class="m t">上 4cm</span><span class="m b">下 3cm</span><span class="m l">左 3cm</span><span class="m r">右 3cm</span>
+        <div class="text"></div>
+        <div class="center"><span>A4・縦・横書き<br>40字 × 30行<br>＝1ページ1,200字</span></div>
+      </div>
+      <p style="text-align:center;font-size:13px;color:var(--sub)">ページ設定のイメージ</p>
+    </div>
+    <div>
+      <table class="spec">
+        <tr><th>作成方法</th><td>パソコン（Word等）で作成</td></tr>
+        <tr><th>用紙</th><td>A4サイズ・縦置き・横書き</td></tr>
+        <tr><th>文字設定</th><td>1行40字 × 30行 ＝ <b>1ページ1,200字</b></td></tr>
+        <tr><th>文字数</th><td><span class="big">12,000字以上</span><br>＝1,200字設定で<b>10枚以上</b>（400字詰め原稿用紙30枚相当以上）。<b>上限なし</b>。</td></tr>
+        <tr><th>カウント対象</th><td>「1. 序論」〜「5. 考察」まで（注・図表を含む）。<br>表紙・要旨・目次・参考文献は<b>含まない</b>。</td></tr>
+        <tr><th>余白</th><td>上 4cm ／ 下 3cm ／ 左 3cm ／ 右 3cm（目安）</td></tr>
+        <tr><th>ページ番号</th><td>「1. 序論」〜「5. 考察」に振る</td></tr>
+      </table>
+      <div class="card meter">
+        <b>✍ 文字数チェッカー</b>
+        <div style="font-size:14px;color:var(--sub)">本文（序論〜考察）の現在の文字数を入れると、達成度を表示します。</div>
+        <input type="number" id="chars" min="0" placeholder="例：8500" inputmode="numeric">
+        <div class="meter-bar"><i id="bar"></i></div>
+        <div class="res" id="res">12,000字が目標です。</div>
+      </div>
+    </div>
+  </div>
+  <div class="callout"><strong>💡 Wordでの設定方法</strong>「レイアウト」→「ページ設定」で、[余白] タブの上下左右、[文字数と行数] タブで「文字数と行数を指定する」を選び、文字数40・行数30に設定します。</div>
+</section>
+
+<section id="themes">
+  <h2><span class="num">5</span>3つの領域・9つのテーマ案</h2>
+  <p class="lead">タブを切り替えて、各テーマの「目的」と「手法」を見比べてみましょう。</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-t="1" aria-selected="true">🤖 生成AIの実験・精度検証</button>
+    <button role="tab" data-t="2" aria-selected="false">💼 就職活動（3年次スタート）</button>
+    <button role="tab" data-t="3" aria-selected="false">📊 D検定の意義・活用</button>
+  </div>
+
+  <div class="panel on grid g3" data-p="1">
+    <article class="theme t1"><div class="id">テーマ 1-1 ・ AI実験</div><h3>プロンプト設計の違いによる出力精度と論理構成力の比較実験</h3>
+      <dl><dt>目的</dt><dd>指示の出し方（役割付与、段階的思考の指定、制約条件の有無など）で回答の質がどう変わるかを<b>数値化</b>する。</dd>
+      <dt>手法</dt><dd>同じ課題に<b>3〜4パターン</b>のプロンプトで<b>各5回</b>出力させ、自分で作った評価基準（ルーブリック）で採点・集計して比較。</dd></dl>
+      <div class="data">📌 結果の例：プロンプト別の平均点・ばらつきの比較表／棒グラフ</div></article>
+    <article class="theme t1"><div class="id">テーマ 1-2 ・ AI実験</div><h3>大規模言語モデル（Gemini・ChatGPT・Claude等）の日本語要約・文章生成の特性比較</h3>
+      <dl><dt>目的</dt><dd>主要な生成AIごとの得意領域、文字数制御の正確さ、ハルシネーション（誤情報）の発生率を比べる。</dd>
+      <dt>手法</dt><dd>ニュース記事や論文の要旨など<b>10〜20本</b>を入力し、要約の網羅率や事実誤認の件数を数えて比較表にする。</dd></dl>
+      <div class="data">📌 結果の例：AI別の網羅率・誤り件数・指定文字数とのズレ</div></article>
+    <article class="theme t1"><div class="id">テーマ 1-3 ・ AI実験</div><h3>ハルシネーション（もっともらしい嘘）が起きやすい質問パターンの分類と検証</h3>
+      <dl><dt>目的</dt><dd>AIが誤情報を出しやすい条件（マイナーな固有名詞、架空の前提、最新情報など）を特定し、<b>利用ガイドライン</b>を導く。</dd>
+      <dt>手法</dt><dd>ジャンル別に<b>50問</b>のテスト質問を作って回答させ、正答率と誤答タイプ（捏造・混同・古い情報）を分類・集計。</dd></dl>
+      <div class="data">📌 結果の例：ジャンル×誤答タイプのクロス集計表</div></article>
+  </div>
+
+  <div class="panel grid g3" data-p="2">
+    <article class="theme t2"><div class="id">テーマ 2-1 ・ 統計データ分析</div><h3>公的調査データから見る「3年次からの早期就活」と内定獲得・早期離職の関連分析</h3>
+      <dl><dt>目的</dt><dd>3年次から早く動くメリットを、個人の感想ではなく<b>マクロデータ</b>から客観的に実証する。</dd>
+      <dt>手法</dt><dd>リクルート就職みらい研究所「就職白書」やマイナビの<b>過去5〜10年分</b>の公開データから、インターン参加率・内定時期・内定辞退率の推移を時系列で分析。</dd></dl>
+      <div class="data">📌 結果の例：年度ごとの推移を示す折れ線グラフ</div></article>
+    <article class="theme t2"><div class="id">テーマ 2-2 ・ 比較実験</div><h3>企業研究・業界分析における情報収集チャネル（就活サイト・IR資料・生成AI要約）の効率性比較</h3>
+      <dl><dt>目的</dt><dd>限られた時間で企業理解を深めるには、どの情報源が最も短時間で網羅的に分析できるかを検証する。</dd>
+      <dt>手法</dt><dd>上場企業<b>3〜5社</b>について、「就活サイト閲覧のみ」と「有価証券報告書・IR資料の生成AI要約」で、所要時間と得られた情報量（強み・課題・財務傾向）を比較。</dd></dl>
+      <div class="data">📌 結果の例：方法別の所要時間と抽出項目数の比較表</div></article>
+    <article class="theme t2"><div class="id">テーマ 2-3 ・ 資料分析</div><h3>採用ホームページ・新卒募集要項における「求める人物像・AIスキル言及」の傾向分析</h3>
+      <dl><dt>目的</dt><dd>企業が新卒採用で「データリテラシーやAI活用力」をどれだけ重視しているかを明らかにする。</dd>
+      <dt>手法</dt><dd>特定業界（IT・金融・メーカー・商社など）の主要企業<b>20〜30社</b>の採用ページからキーワードを抽出し、業界ごとの出現頻度を比較。</dd></dl>
+      <div class="data">📌 結果の例：業界×キーワードの出現頻度表</div></article>
+  </div>
+
+  <div class="panel grid g3" data-p="3">
+    <article class="theme t3"><div class="id">テーマ 3-1 ・ 資料分析</div><h3>企業のDX推進におけるデータリテラシー人材の必要性とD検定の社会的役割</h3>
+      <dl><dt>目的</dt><dd>なぜ今、エンジニアだけでなくビジネス層にもデータサイエンスの基礎（D検定レベル）が求められるのか、その背景と意義を明らかにする。</dd>
+      <dt>手法</dt><dd>経済産業省「DX白書」やデータサイエンティスト協会の公開調査・スキルチェックリストを分析し、人材不足の課題とD検定の出題領域（データエンジニアリング・データサイエンス・ビジネス力）の対応を整理。</dd></dl>
+      <div class="data">📌 結果の例：企業の課題とD検定出題領域の対応表</div></article>
+    <article class="theme t3"><div class="id">テーマ 3-2 ・ 資料分析</div><h3>企業の採用・人材育成における「D検定（リテラシーレベル）」の評価実態とキャリアへの役立て方</h3>
+      <dl><dt>目的</dt><dd>就活や実務でD検定の合格がどの職種・業界で評価され、どうアピールすれば強みになるかを検証する。</dd>
+      <dt>手法</dt><dd>求人サイト・企業の採用情報・D検定合格者インタビュー記事（データサイエンティスト協会の公開事例等）を集めて分類し、評価される職種傾向と活用シーン（企画立案・業務改善など）を体系化。</dd></dl>
+      <div class="data">📌 結果の例：職種別の評価傾向と活用シーンの分類表</div></article>
+    <article class="theme t3"><div class="id">テーマ 3-3 ・ 比較研究</div><h3>文系学生のデータサイエンスリテラシー習得の意義と他資格（G検定・ITパスポート等）との比較</h3>
+      <dl><dt>目的</dt><dd>AI・データ系の入門資格を比べ、大学生がD検定を取る独自のメリットと実社会での応用可能性を論じる。</dd>
+      <dt>手法</dt><dd>D検定・G検定・ITパスポートのシラバス、受験者層データ、合格率推移などを比較表にまとめ、「データにもとづく意思決定力」の観点からD検定の価値を考察。</dd></dl>
+      <div class="data">📌 結果の例：3資格の出題範囲・受験者層・合格率の比較表</div></article>
+  </div>
+</section>
+
+<section id="flow">
+  <h2><span class="num">6</span>おすすめの進め方</h2>
+  <p class="lead">課題文の要件をもとにした、取り組みの流れの一例です。</p>
+  <div class="flow">
+    <div><b>テーマを決める</b><p>9案から選ぶか自由設定。アンケートなしで検証できるかを確認。</p></div>
+    <div><b>問いを立てる</b><p>リサーチクエスチョン（答えを出したい問い）を1〜2文で書く。</p></div>
+    <div><b>資料・データ集め</b><p>先行研究、白書、公的統計、企業資料などを収集。</p></div>
+    <div><b>分析・実験</b><p>集計やAI実験を実施。評価基準（ルーブリック）は事前に決める。</p></div>
+    <div><b>IMRaDで執筆</b><p>序論→先行研究→方法→結果→考察の順に。図表も活用。</p></div>
+    <div><b>仕上げ</b><p>要旨400字・目次・参考文献を整え、書式をチェック。</p></div>
+  </div>
+</section>
+
+<section id="checklist">
+  <h2><span class="num">7</span>提出前チェックリスト</h2>
+  <p class="lead">クリックでチェックできます（この端末のブラウザに保存されます）。</p>
+  <div class="progress" id="prog"></div>
+  <ul class="check" id="check">
+    <li><label><input type="checkbox"><span>テーマは「公開データ・文献の分析」または「生成AI比較実験」で検証できる設計になっている（アンケートなし）</span></label></li>
+    <li><label><input type="checkbox"><span>表紙・内題がある</span></label></li>
+    <li><label><input type="checkbox"><span>要旨（日本語400字程度）を論文本体とは別に先頭に添付した</span></label></li>
+    <li><label><input type="checkbox"><span>目次がある</span></label></li>
+    <li><label><input type="checkbox"><span>序論に背景・問題意識・目的・リサーチクエスチョンが書かれている</span></label></li>
+    <li><label><input type="checkbox"><span>先行研究で既存調査・論文・公的資料を整理した</span></label></li>
+    <li><label><input type="checkbox"><span>方法にデータセット・比較対象・実験手順・評価基準（ルーブリック）を明記した</span></label></li>
+    <li><label><input type="checkbox"><span>結果は事実のみ（表・グラフ等）で記述した</span></label></li>
+    <li><label><input type="checkbox"><span>考察に結論・仮説との比較・今後の課題・研究の限界を書いた</span></label></li>
+    <li><label><input type="checkbox"><span>参考文献リストに文献・統計・Web資料を載せた</span></label></li>
+    <li><label><input type="checkbox"><span>A4縦・横書き、40字×30行（1ページ1,200字）に設定した</span></label></li>
+    <li><label><input type="checkbox"><span>本文（序論〜考察）が12,000字以上（10枚以上）ある</span></label></li>
+    <li><label><input type="checkbox"><span>余白を上4cm・下3cm・左3cm・右3cmに設定した</span></label></li>
+    <li><label><input type="checkbox"><span>「1. 序論」〜「5. 考察」にページ番号を振った</span></label></li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">課題案内「卒業論文フォーマットによる研究論文の作成」の内容をわかりやすく整理した非公式の解説ページです。正式な要件は配布された課題案内・『学生便覧』を確認してください。</div>
+</footer>
+
+<script>
+  // tabs
+  const tabs=document.querySelectorAll('.tabs button');
+  tabs.forEach(b=>b.addEventListener('click',()=>{
+    tabs.forEach(x=>x.setAttribute('aria-selected',x===b));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.dataset.p===b.dataset.t));
+  }));
+  // counter
+  const inp=document.getElementById('chars'),bar=document.getElementById('bar'),res=document.getElementById('res');
+  inp.addEventListener('input',()=>{
+    const n=Math.max(0,parseInt(inp.value||'0',10));
+    const pct=Math.min(100,n/12000*100);
+    bar.style.width=pct+'%';
+    const pages=(n/1200).toFixed(1);
+    res.innerHTML=n>=12000
+      ? `🎉 達成！ ${n.toLocaleString()}字（約${pages}ページ）。上限はないので、内容を充実させましょう。`
+      : `${n.toLocaleString()}字（約${pages}ページ）／ 達成率 ${pct.toFixed(0)}% ・ あと <b>${(12000-n).toLocaleString()}字</b>（約${((12000-n)/1200).toFixed(1)}ページ）`;
+  });
+  // checklist
+  const KEY='thesis-guide-check';
+  const boxes=[...document.querySelectorAll('#check input')];
+  let saved=[];try{saved=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+  boxes.forEach((b,i)=>{b.checked=!!saved[i];b.addEventListener('change',upd)});
+  function upd(){
+    const st=boxes.map(b=>b.checked);
+    try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+    document.getElementById('prog').textContent=`完了 ${st.filter(Boolean).length} / ${st.length}`;
+  }
+  upd();
+</script>
+</body>
+</html>
